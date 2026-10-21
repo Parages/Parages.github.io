@@ -21,6 +21,8 @@
             padding: 10px;
             border-radius: 5px;
             max-width: 300px;
+            z-index: 10;
+            pointer-events: auto;
         }
         h1 {
             font-size: 1em;
@@ -41,6 +43,9 @@
             color: #ffffff;
             text-decoration: none;
             background-color: black;
+            position: relative;
+            z-index: 20;
+            pointer-events: auto;
         }
         a:hover {
             text-decoration: underline;
@@ -57,6 +62,7 @@
             display: flex;
             justify-content: space-between;
             pointer-events: none;
+            z-index: 0;
         }
 
         .rotating-images img {
@@ -108,7 +114,45 @@
             width: 2000px; /* 画布宽度 */
             height: 2000px; /* 画布高度 */
             margin: 0 auto;
-          
+            z-index: 1;
+        }
+        @media (max-width: 768px) {
+            .container {
+                position: relative;
+                top: 0;
+                left: 0;
+                max-width: 100%;
+                padding: 12px;
+            }
+
+            .canvas,
+            #lineCanvas,
+            .rotating-images {
+                display: none !important;
+            }
+
+            #project-index-container {
+                display: block !important;
+            }
+
+            #project-index-container h1,
+            #project-index-container p:not(:has(a[href="archive.html"])) {
+                display: none !important;
+            }
+
+            #project-index-container p:has(a[href="archive.html"]) {
+                margin: 0 0 12px 0 !important;
+                display: block !important;
+            }
+
+            .project-item {
+                position: static !important;
+                display: block !important;
+                left: auto !important;
+                top: auto !important;
+                width: auto !important;
+                margin: 8px 0 !important;
+            }
         }
         .project-item {
             position: absolute;
@@ -155,7 +199,7 @@
         <div id="project-index-container"></div>
     </div>
 
-    <svg id="lineCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></svg>
+    <svg id="lineCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;"></svg>
 
     <div class="canvas">
         <div id="project1" class="project-item" style="top: 800px; left: 800px;">
@@ -371,46 +415,74 @@ function drawLine(element, targetId) {
         });
     }
 
+    function applyMobileProjectLayout() {
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        const projectIndexContainer = document.getElementById('project-index-container');
+        if (!projectIndexContainer) return;
+
+        if (!isMobile) {
+            projectIndexContainer.style.display = '';
+            projectIndexContainer.querySelectorAll('h1, p').forEach((node) => {
+                node.style.display = '';
+            });
+            return;
+        }
+
+        projectIndexContainer.style.display = 'block';
+
+        projectIndexContainer.querySelectorAll('h1, p').forEach((node) => {
+            const archiveLink = node.querySelector('a[href="archive.html"]');
+            if (archiveLink) {
+                node.style.display = 'block';
+                return;
+            }
+            node.style.display = 'none';
+        });
+
+        let mobileProjectWrap = document.getElementById('mobile-project-wrap');
+        if (!mobileProjectWrap) {
+            mobileProjectWrap = document.createElement('div');
+            mobileProjectWrap.id = 'mobile-project-wrap';
+            mobileProjectWrap.style.marginTop = '12px';
+            mobileProjectWrap.style.display = 'block';
+            projectIndexContainer.appendChild(mobileProjectWrap);
+        }
+
+        const projectItems = Array.from(document.querySelectorAll('.project-item'));
+        projectItems.forEach((item) => {
+            item.style.position = 'static';
+            item.style.left = 'auto';
+            item.style.top = 'auto';
+            item.style.display = 'block';
+            item.style.margin = '8px 0';
+            item.style.width = 'auto';
+            if (!mobileProjectWrap.contains(item)) {
+                mobileProjectWrap.appendChild(item);
+            }
+        });
+
+        const canvas = document.querySelector('.canvas');
+        if (canvas) canvas.style.display = 'none';
+
+        const lineCanvas = document.getElementById('lineCanvas');
+        if (lineCanvas) lineCanvas.style.display = 'none';
+
+        const rotatingImages = document.querySelector('.rotating-images');
+        if (rotatingImages) rotatingImages.style.display = 'none';
+    }
+
     fetch('project-index.html')
         .then(response => response.text())
         .then(data => {
             defaultProjectIndexHtml = data;
             document.getElementById('project-index-container').innerHTML = data;
+            applyMobileProjectLayout();
         })
         .catch(error => console.error('Error loading project index:', error));
-    
+
     document.addEventListener('DOMContentLoaded', () => {
-        // 检测是否为移动设备
-        const isMobile = window.matchMedia("(max-width: 768px)").matches;
-
-        if (isMobile) {
-            // 获取 project-index-container 的位置和高度
-            const projectIndexContainer = document.getElementById('project-index-container');
-            const projectIndexRect = projectIndexContainer.getBoundingClientRect();
-            const startY = projectIndexRect.bottom + window.scrollY + 500; // 距离 project-index 内容底部 20px
-            const startX = 10; // 固定横向位置
-
-            // 获取所有作品元素
-            const projectItems = document.querySelectorAll('.project-item');
-
-            // 动态调整作品位置
-            let currentY = startY; // 初始竖向位置
-            const margin = 20; // 每个作品之间的竖向间距
-
-            projectItems.forEach((item) => {
-                // 设置作品的新位置
-                item.style.position = 'absolute'; // 确保作品位置是绝对定位
-                item.style.top = `${currentY}px`;
-                item.style.left = `${startX}px`;
-
-                // 更新竖向位置
-                currentY += item.offsetHeight + margin;
-            });
-
-            // 调整画布高度以适应新布局
-            const canvas = document.querySelector('.canvas');
-            canvas.style.height = `${currentY + 50}px`; // 额外增加 50px 作为底部间距
-        }
+        applyMobileProjectLayout();
+        window.addEventListener('resize', applyMobileProjectLayout);
     });
 </script>
 
