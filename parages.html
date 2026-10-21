@@ -132,17 +132,7 @@
             }
 
             #project-index-container {
-                display: block !important;
-            }
-
-            #project-index-container h1,
-            #project-index-container p:not(:has(a[href="archive.html"])) {
                 display: none !important;
-            }
-
-            #project-index-container p:has(a[href="archive.html"]) {
-                margin: 0 0 12px 0 !important;
-                display: block !important;
             }
 
             .project-item {
@@ -231,6 +221,9 @@
         </div>
         <div id="project10" class="project-item" style="top: 500px; left: 600px;">
             <span onclick="openWindow('/work/Transparent_Society.html', '作品10', 400, 300);">Transparent Society</span>
+        </div>
+        <div id="project11" class="project-item" style="top: 1100px; left: 500px;">
+            <span onclick="openWindow('/archive.html', 'archive', 400, 300);">archive</span>
         </div>
     </div>
 
@@ -415,74 +408,53 @@ function drawLine(element, targetId) {
         });
     }
 
-    function applyMobileProjectLayout() {
-        const isMobile = window.matchMedia("(max-width: 768px)").matches;
-        const projectIndexContainer = document.getElementById('project-index-container');
-        if (!projectIndexContainer) return;
-
-        if (!isMobile) {
-            projectIndexContainer.style.display = '';
-            projectIndexContainer.querySelectorAll('h1, p').forEach((node) => {
-                node.style.display = '';
-            });
-            return;
-        }
-
-        projectIndexContainer.style.display = 'block';
-
-        projectIndexContainer.querySelectorAll('h1, p').forEach((node) => {
-            const archiveLink = node.querySelector('a[href="archive.html"]');
-            if (archiveLink) {
-                node.style.display = 'block';
-                return;
-            }
-            node.style.display = 'none';
-        });
-
-        let mobileProjectWrap = document.getElementById('mobile-project-wrap');
-        if (!mobileProjectWrap) {
-            mobileProjectWrap = document.createElement('div');
-            mobileProjectWrap.id = 'mobile-project-wrap';
-            mobileProjectWrap.style.marginTop = '12px';
-            mobileProjectWrap.style.display = 'block';
-            projectIndexContainer.appendChild(mobileProjectWrap);
-        }
-
-        const projectItems = Array.from(document.querySelectorAll('.project-item'));
-        projectItems.forEach((item) => {
-            item.style.position = 'static';
-            item.style.left = 'auto';
-            item.style.top = 'auto';
-            item.style.display = 'block';
-            item.style.margin = '8px 0';
-            item.style.width = 'auto';
-            if (!mobileProjectWrap.contains(item)) {
-                mobileProjectWrap.appendChild(item);
-            }
-        });
-
-        const canvas = document.querySelector('.canvas');
-        if (canvas) canvas.style.display = 'none';
-
-        const lineCanvas = document.getElementById('lineCanvas');
-        if (lineCanvas) lineCanvas.style.display = 'none';
-
-        const rotatingImages = document.querySelector('.rotating-images');
-        if (rotatingImages) rotatingImages.style.display = 'none';
-    }
-
     fetch('project-index.html')
         .then(response => response.text())
         .then(data => {
             defaultProjectIndexHtml = data;
             document.getElementById('project-index-container').innerHTML = data;
-            applyMobileProjectLayout();
         })
         .catch(error => console.error('Error loading project index:', error));
-
+    
     document.addEventListener('DOMContentLoaded', () => {
-        applyMobileProjectLayout();
-        window.addEventListener('resize', applyMobileProjectLayout);
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+        if (isMobile) {
+            const projectIndexContainer = document.getElementById('project-index-container');
+            if (projectIndexContainer) {
+                projectIndexContainer.style.display = 'none';
+            }
+
+            const mobileProjectWrap = document.createElement('div');
+            mobileProjectWrap.id = 'mobile-project-wrap';
+            mobileProjectWrap.style.marginTop = '12px';
+            mobileProjectWrap.style.display = 'block';
+
+            const container = document.querySelector('.container');
+            if (container) {
+                container.appendChild(mobileProjectWrap);
+            }
+
+            const projectItems = document.querySelectorAll('.project-item');
+            projectItems.forEach((item) => {
+                item.style.position = 'static';
+                item.style.left = 'auto';
+                item.style.top = 'auto';
+                item.style.display = 'block';
+                item.style.margin = '8px 0';
+                item.style.width = 'auto';
+                mobileProjectWrap.appendChild(item);
+            });
+
+            const canvas = document.querySelector('.canvas');
+            if (canvas) canvas.style.display = 'none';
+
+            const lineCanvas = document.getElementById('lineCanvas');
+            if (lineCanvas) lineCanvas.style.display = 'none';
+
+            const rotatingImages = document.querySelector('.rotating-images');
+            if (rotatingImages) rotatingImages.style.display = 'none';
+        }
     });
 </script>
 
