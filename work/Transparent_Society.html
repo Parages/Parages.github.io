@@ -3,11 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css"> <!-- 引用统一的 CSS 文件 -->
     <title>Transparent_Society</title>
+    <style>
+        body {
+            font-family: "Courier New", monospace;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #000000;
+        }
+
+        h1 {
+            color: #ffffff;
+        }
+
+        p {
+            color: aqua;
+            white-space: pre-wrap;
+        }
+
+        .cover-link {
+            position: relative;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .cover-link img {
+            display: block;
+            max-width: 100%;
+            cursor: pointer;
+        }
+
+        .cover-tooltip {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: aqua;
+            font-size: 12px;
+            line-height: 1.4;
+            padding: 8px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .cover-link:hover .cover-tooltip,
+        .cover-link:focus-within .cover-tooltip {
+            opacity: 1;
+        }
+
+        .images img {
+            margin: 10px 0;
+            border: 1px solid #ffea01;
+        }
+
+        a {
+            color: aqua;
+        }
+    </style>
 </head>
 <body>
     <h1>Transparent_Society</h1>
+    <a class="cover-link" href="https://www.youtube.com/watch?v=exatdPn5pVE" target="_blank" rel="noopener noreferrer" title="Click to watch the one-year anniversary Painful Tricycle concert recap video" aria-label="Click to watch the one-year anniversary Painful Tricycle concert recap video">
+        <img src="Transparent_Society/cover.png" alt="Transparent Society cover" style="max-width: 100%;">
+        <span class="cover-tooltip">Click to watch recap video</span>
+    </a>
+    <br>
+   
+    <img src="../LOGO2.png" alt="Transparent Society Logo" width="200">
+    
+    
     <p>﻿2025/4-2025/4
 Transparent Society is a third space located in Nanjing, situated in the Gulou-Yunnan Road area, the political and cultural center of Nanjing. It's a rectangular bungalow of about 10 square meters, estimated to be over 70 years old. The house has a wooden beam structure with a shed roof. Inside, there's a long table with nine chairs, accommodating up to 15 people. There's no bathroom, bedroom, or kitchen; it's essentially just a bedroom with a wardrobe and mirror. (The air conditioning was installed by the landlord six months after the space was completed). The previous tenants were three brothers who worked in parking management in Nanjing. They stayed in the room, smoked, and cooked with an induction cooker. The north-facing window, facing a modern residential complex, was initially sealed off; the previous tenants wrote "God loves the world" on the wall.
 

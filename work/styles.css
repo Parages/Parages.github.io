@@ -15,6 +15,42 @@ p {
     white-space: pre-wrap; /* 保留换行和空白 */
 }
 
+.cover-link {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.cover-link img {
+    display: block;
+    max-width: 100%;
+    cursor: pointer;
+}
+
+.cover-tooltip {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: aqua;
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 8px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.cover-link:hover .cover-tooltip,
+.cover-link:focus-within .cover-tooltip {
+    opacity: 1;
+}
+
 .images img {
     margin: 10px 0;
     border: 1px solid #ffea01;
